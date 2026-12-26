@@ -14,6 +14,9 @@ Date: [date]
 - Baseline: [test, lint, and build results before changes]
 - Affected parts: [modules, other consumers]
 
+## Fixed requirements
+- [exact limits, wording, versions, copied from the request]
+
 ## Assumptions
 - [assumption; correct me if wrong]
 
@@ -37,12 +40,18 @@ Existing solutions: [use / wrap / build, and the reason]
 - [ ] 1.1 [task]
   - Files: [path]
   - Depends on: [none / task number]
+  - Receives: [names and types from earlier tasks]
+  - Provides: [names and types later tasks rely on]
   - Risk: [low / medium / high]
-  - Done when: [verifiable criterion]
+  - Done when: [command to run and expected result]
 - [ ] 1.2 [task]. Done when: [...]
 
 ### Stage 2: [result that can be tried]
 - [ ] 2.1 [task]. Done when: [...]
+
+## Surprising inputs
+| Condition | Expected behavior | Tested in task |
+|---|---|---|
 
 ## Test strategy
 - Unit: [logic]

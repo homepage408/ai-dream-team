@@ -20,7 +20,7 @@ Skip it for small single-file changes; just do them.
 
 1. Read the relevant code, documents, and project conventions. A plan that has not looked at the code is only a guess. For work beyond a few files, follow `references/stack-audit.md`: identify the stack and its versions, run the tests before changing anything, and check what is often forgotten for that type of project.
 2. Define the end result from the point of view of the product's users, not as a list of files.
-3. Ask only about things that change the plan, at most 3 at once. Write the rest as assumptions so they can be corrected.
+3. Separate facts from decisions. Facts are in the code or documentation: look them up. Decisions belong to the user: ask at most 3 at once, only those that change the plan, each with your suggested answer. Ask questions that depend on an open answer in the next round. Write the rest as assumptions so they can be corrected.
 4. Gauge the scale. A small, clear change needs only a 3-5 line plan in chat. Do not write a large document for half an hour of work.
 
 ### Look for what already exists
@@ -38,13 +38,21 @@ A good plan:
 - **Considers security from the start**: what data is sensitive, who may access it, what can be abused.
 - **Considers release**: data migration, backward compatibility, how to go back if it fails.
 - **Is specific**: files touched, dependencies between tasks, and the risk of each task (low, medium, high).
+- **Can be followed by someone who was not here.** Each task names what it receives from earlier tasks and what later ones rely on (function names, types, endpoints), plus the command that proves it and the expected result.
+- **Copies fixed requirements word for word**: limits, wording, supported versions.
+- **Names the surprising input.** List up to five conditions the request does not mention but real use will bring, and give each a test in the task that owns it.
 - **Is as small as possible**: extending existing code is better than rewriting it.
 - **States what will not be done** so the scope does not grow silently.
+
+**Wide mechanical changes** (renaming a column, changing a shared type) do not fit vertical slices. Add the new form beside the old, move the users over in batches that each stay green, then remove the old form.
+
+**When a design question cannot be answered on paper**, plan a throwaway prototype: one question, a time limit, clearly marked, and not promoted to product code.
 
 Before presenting it, reread it as a critic:
 - Does every user request have a task, and every task a reason?
 - Do the files, functions, packages, and commands mentioned really exist in this project's version?
 - What else uses the parts that will change?
+- Does any task say "handle edge cases", "add validation", or "TBD" without saying which?
 - What is most likely to make this plan fail?
 
 Fix those, or add them to the risks.
@@ -63,7 +71,14 @@ Work stage by stage. For each task:
 
 1. Use the matching skill if installed: `backend-guardian`, `frontend-crafter`, `design-maestro`. If not, work to the same standard.
 2. For bug fixes and important logic, write a failing test first. Do the work, then prove the completion criterion by running it. Code that has not been run is not done. Compare test results with the baseline.
-3. Tick the task in the plan file so the next session can continue.
+3. Keep the change narrow: every changed line should trace back to the task. Mention unrelated problems; do not fix them silently.
+4. Tick the task in the plan file so the next session can continue. If the user wants commits, make one per finished task.
+
+**Evidence before claims.** "Done", "fixed", and "passing" need a command run after the last change, with its output read. An earlier run, a passing linter, or another agent's report does not count.
+
+**Hard-to-reverse or security-sensitive work** gets a second look before it stands. Write the claim in two sentences ("this migration can run while the app is live") and try to disprove it. If the user has allowed separate agents, give one only the change and the requirements, not your reasoning.
+
+**Stuck?** After three failed attempts at the same problem, stop. Report what was learned and question the approach.
 
 At the end of a stage, run the verification gate: build, types, lint, tests, secret check, and a reread of the diff. The next stage does not start on top of a failed one. Then report what can now be tried and what is not finished, and continue to the next stage.
 
