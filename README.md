@@ -83,6 +83,8 @@ The app cannot reach your computer's `localhost`, so use Claude Code for `bug-hu
 
 For single-project installs, more commands, and troubleshooting, see [USAGE.md](USAGE.md).
 
+Panduan memakai semua skill dalam bahasa Indonesia: [PANDUAN-SKILL.md](PANDUAN-SKILL.md).
+
 ## Maintaining
 
 Security, privacy, and technology references were checked in December 2026. Review them about every 6 months, especially:
