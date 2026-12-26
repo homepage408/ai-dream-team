@@ -27,6 +27,7 @@ Check the documentation for the installed version of any version-dependent API; 
 References:
 - `references/stacks.md`: pitfalls per web, mobile, desktop, styling, and data framework. Read only the matching section, plus section 15 if the technology is not listed.
 - `references/slicing.md`: read when turning a design into code or fixing layout.
+- `references/performance.md`: read when a page is slow, when reviewing data loading, or when hunting a visual or behavior bug.
 - `references/security.md`: read when there is login, forms, user content, third-party scripts, uploads, payments, or SSR.
 
 ## Search first, then write
@@ -39,6 +40,10 @@ The order is: components and hooks in the project, the installed UI library, bui
 - **As little state as possible.** Do not store values that can be computed. Server data is managed by a data library or the framework, not copied into a global store. Filters and tabs worth sharing go in the URL.
 - **Forms**: visible labels, validation near the field, messages that explain how to fix the problem, input that survives a failure, a button that locks while submitting. The server still validates again.
 - **Racing requests**: cancel or ignore old responses, especially in search.
+- **Requests that do not need each other start together.** One after another is the most common cause of slow pages.
+- **Text grows and changes direction.** Use logical properties (`margin-inline-start`), `Intl` for dates, numbers, and currency, plural rules from the i18n library, and no fixed widths on buttons.
+- **Overlays escape their container.** Use `<dialog>`, the popover API, or a portal so menus are not cut off by `overflow`.
+- **Compose instead of configuring.** A component with a growing list of boolean props should be split into parts.
 - **Strict types.** Validate API responses at the boundary when the contract is not guaranteed.
 - Split components by responsibility, not by line count. Avoid abstraction before the third use.
 
@@ -88,6 +93,7 @@ const total = items.reduce((s, i) => s + i.price, 0);
 - A loading spinner with no time limit and no way out.
 - Testing a component's internals instead of what users see and do.
 - Overhauling files outside the request.
+- Hiding a bug with a timeout, a forced remount, or an extra effect.
 
 ## Tests
 
@@ -109,7 +115,7 @@ For bug fixes and important logic, write a failing test first, then fix. Find el
 
 ## Before saying it is done
 
-1. Run the production build, lint, type check, and tests.
+1. Run the production build, lint, type check, and tests after your last change. An earlier run is not evidence. If the project lacks one of these, say so; do not install it just for the check.
 2. Open the result. Web: widths 360, 768, and 1440, try the keyboard, check the console and Network tab. Mobile and desktop: an emulator or device on every target platform, with large system text.
 3. Compare with the design and trigger every state from the list above, not just the ideal one.
 4. Reread the whole diff, check other consumers of changed components, then compare with the original request item by item.
