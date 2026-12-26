@@ -113,3 +113,7 @@ Ideas were compared with these public skill collections and written in our own w
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 36k | Frontend performance priorities |
 | [trailofbits/skills](https://github.com/trailofbits/skills) | 9k | Ruling out false findings |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | 3k | PostgreSQL topics |
+
+## License
+
+[MIT](LICENSE)
