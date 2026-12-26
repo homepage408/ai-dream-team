@@ -4,11 +4,11 @@ Six skills that can be used together or individually. Each folder stands alone, 
 
 | Skill | Used for |
 |---|---|
-| `tech-oracle` | Technology questions, discussing business ideas, choosing a stack |
+| `tech-oracle` | Technology questions, discussing business ideas, choosing a stack, testing whether an idea is needed |
 | `plan-commander` | Writing a plan, waiting for approval, then executing |
-| `backend-guardian` | APIs, databases, authentication, data security |
+| `backend-guardian` | APIs, databases, authentication, data security, finding the cause of server bugs |
 | `frontend-crafter` | Turning designs into code, components, performance, frontend security |
-| `design-maestro` | Web, mobile, and logo design |
+| `design-maestro` | Web, mobile, and logo design, design reviews |
 | `bug-hunter` | Testing a finished application: business flows and their holes |
 
 Each skill first identifies the project's stack and versions, then reads the matching guide. Technology that is not listed is handled with a set of questions and its official documentation.
@@ -94,3 +94,22 @@ Security, privacy, and technology references were checked in December 2026. Revi
 - `backend-guardian/references/stacks.md`
 - `frontend-crafter/references/stacks.md`
 - `design-maestro/references/platforms.md`
+- `backend-guardian/references/postgres.md`
+
+## Inspired by
+
+Ideas were compared with these public skill collections and written in our own words. Stars were read from GitHub on 26 December 2026.
+
+| Collection | Stars | Influence |
+|---|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 358k | Repeatable bug signals, facts versus decisions, wide changes in steps, tests worth keeping |
+| [obra/superpowers](https://github.com/obra/superpowers) | 344k | Evidence before claims, root cause first, plans others can follow |
+| [anthropics/skills](https://github.com/anthropics/skills) | 212k | Design direction checked before building, look first in browser tests |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 172k | Read for comparison |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | 146k | Evidence of demand |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 131k | Purpose per screen, critique, improve versus redesign |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 127k | Trust boundaries, API contracts, observability, trying to disprove decisions |
+| [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | not checked | Overall skill structure |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 36k | Frontend performance priorities |
+| [trailofbits/skills](https://github.com/trailofbits/skills) | 9k | Ruling out false findings |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) | 3k | PostgreSQL topics |
