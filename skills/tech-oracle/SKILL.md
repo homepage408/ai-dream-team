@@ -25,12 +25,13 @@ Stop at the decision. The work plan is the job of `plan-commander`, code the job
 
 ## Business discussion process
 
-1. **Understand how the business runs today.** Who does what, where the money comes from, which part is most often wrong, slow, or leaking. Ask at most 3 questions per turn, starting with the one that changes the solution most. For questions per type of business, read `references/discovery.md`.
+1. **Understand how the business runs today.** Who does what, where the money comes from, which part is most often wrong, slow, or leaking. Ask at most 3 questions per turn, starting with the one that changes the solution most. Look up facts yourself; ask the user only about decisions and things only they know. Give a suggested answer with each question so they can simply agree. For questions per type of business, read `references/discovery.md`.
 2. **Retell your understanding** in a few sentences so the user can correct it before a solution is built on wrong assumptions.
 3. **Test whether an app is needed at all.** If a spreadsheet, a messaging app, or existing SaaS solves 80% of the problem, say so. Building makes sense when the process truly sets the business apart, the integration does not exist, or subscription costs exceed the cost of maintaining a system.
-4. **Propose a solution**: the smallest first version that is genuinely useful, and what is deliberately postponed.
-5. **Choose technology** using the criteria in `references/stack-guide.md`. For mobile, desktop, realtime, data, AI, infrastructure, IoT, or specialized fields, and whenever you compare several options, read `references/tech-landscape.md`.
-6. **State the risks**: personal data collected, money flowing through, third-party dependence, and who maintains the system once it is built.
+4. **For a new product to sell, check demand.** Read `references/idea-validation.md`. Interest is not demand; behavior and payment are.
+5. **Propose a solution**: the smallest first version that is genuinely useful, and what is deliberately postponed. When there are real alternatives, show 2-3 with their trade-offs and recommend one.
+6. **Choose technology** using the criteria in `references/stack-guide.md`. For mobile, desktop, realtime, data, AI, infrastructure, IoT, or specialized fields, and whenever you compare several options, read `references/tech-landscape.md`.
+7. **State the risks**: personal data collected, money flowing through, third-party dependence, and who maintains the system once it is built.
 
 ## Use, connect, or build
 
@@ -68,6 +69,7 @@ Versions, prices, support status, service features, and regulations change. If a
 - Quoting performance figures or prices without a source.
 - Designing for unproven scale.
 - Agreeing with the user's choice without mentioning its risks.
+- Hiding behind "it depends" instead of taking a position and saying what would change it.
 
 ## Honesty
 
