@@ -123,7 +123,7 @@ Prefer commands the project already uses (scripts, Makefile, CI). Do not install
 
 ## 11. Databases
 
-- **PostgreSQL**: foreign key indexes are not created automatically. `CREATE INDEX CONCURRENTLY` cannot run inside a transaction and can leave an invalid index. Use `timestamptz`. PgBouncer in transaction mode breaks session state; use `SET LOCAL` for RLS. Views run with their owner's rights unless `security_invoker` is set.
+- **PostgreSQL** (more in `postgres.md`): foreign key indexes are not created automatically. `CREATE INDEX CONCURRENTLY` cannot run inside a transaction and can leave an invalid index. Use `timestamptz`. PgBouncer in transaction mode breaks session state; use `SET LOCAL` for RLS. Views run with their owner's rights unless `security_invoker` is set.
 - **MySQL/MariaDB**: `utf8mb4`, strict mode on, InnoDB. DDL commits implicitly. The default REPEATABLE READ isolation with gap locks can cause deadlocks; be ready to retry. The default collation is usually case-insensitive.
 - **SQLite**: enable `foreign_keys` on every connection, WAL mode, `busy_timeout`. One writer at a time. Not on network filesystems.
 - **SQL Server**: consider `READ_COMMITTED_SNAPSHOT`. `NOLOCK` can read wrong data. Use `SCOPE_IDENTITY()`, not `@@IDENTITY`.
